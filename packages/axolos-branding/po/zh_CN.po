@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AxolOS\n"
 "Report-Msgid-Bugs-To: https://github.com/SrNoelll/axolos/issues\n"
-"POT-Creation-Date: 2026-11-18 11:41+0100\n"
+"POT-Creation-Date: 2026-12-28 18:55+0100\n"
 "PO-Revision-Date: 2026-11-08 12:00+0100\n"
 "Last-Translator: Noel Alarcón\n"
 "Language-Team: Chinese (simplified)\n"
@@ -876,100 +876,147 @@ msgstr "使用 {0} 安装 AUR 软件包"
 msgid "No hay paru ni yay. Paquetes del AUR pendientes:"
 msgstr "未安装 paru 或 yay。待安装的 AUR 软件包："
 
-#: packages/axolos-branding/static/axolos-root:39
+#: packages/axolos-branding/static/axolos-root:41
 msgid "Ejecútalo con pkexec o sudo."
 msgstr "请用 pkexec 或 sudo 运行。"
 
-#: packages/axolos-branding/static/axolos-root:60
+#: packages/axolos-branding/static/axolos-root:62
 msgid "Ya estaba todo instalado"
 msgstr "全部已安装"
 
-#: packages/axolos-branding/static/axolos-root:62
+#: packages/axolos-branding/static/axolos-root:64
 msgid "Instalando: "
 msgstr "正在安装："
 
-#: packages/axolos-branding/static/axolos-root:66
+#: packages/axolos-branding/static/axolos-root:68
 msgid "Actualizando el sistema y reintentando"
 msgstr "正在更新系统并重试"
 
-#: packages/axolos-branding/static/axolos-root:68
+#: packages/axolos-branding/static/axolos-root:70
 msgid "pacman falló"
 msgstr "pacman 失败"
 
-#: packages/axolos-branding/static/axolos-root:79
+#: packages/axolos-branding/static/axolos-root:81
 msgid "Perfiles no válidos: "
 msgstr "无效的配置："
 
-#: packages/axolos-branding/static/axolos-root:88
+#: packages/axolos-branding/static/axolos-root:90
 msgid "Docker: arranque bajo demanda y permiso para tu usuario"
 msgstr "Docker：按需启动并为你的用户授权"
 
-#: packages/axolos-branding/static/axolos-root:97
+#: packages/axolos-branding/static/axolos-root:99
 #, python-brace-format
 msgid "Gráfica {v}: "
 msgstr "显卡 {v}："
 
-#: packages/axolos-branding/static/axolos-root:100
+#: packages/axolos-branding/static/axolos-root:102
 msgid "Docker con acceso a la gráfica (nvidia-container-toolkit)"
 msgstr "让 Docker 可以使用显卡（nvidia-container-toolkit）"
 
-#: packages/axolos-branding/static/axolos-root:108
+#: packages/axolos-branding/static/axolos-root:110
 msgid "Servicio de IA local"
 msgstr "本地 AI 服务"
 
-#: packages/axolos-branding/static/axolos-root:150
+#: packages/axolos-branding/static/axolos-root:152
 #, python-brace-format
 msgid "colores: {clave}"
 msgstr "颜色：{clave}"
 
-#: packages/axolos-branding/static/axolos-root:156
+#: packages/axolos-branding/static/axolos-root:158
 msgid "fondo de AxolOS"
 msgstr "AxolOS 背景"
 
-#: packages/axolos-branding/static/axolos-root:168
+#: packages/axolos-branding/static/axolos-root:170
 msgid "quitado el grupo vacío «CachyOS»"
 msgstr "已移除空的“CachyOS”分组"
 
-#: packages/axolos-branding/static/axolos-root:172
+#: packages/axolos-branding/static/axolos-root:174
 msgid "grupo «CachyOS» renombrado a «AxolOS»"
 msgstr "“CachyOS”分组已重命名为“AxolOS”"
 
-#: packages/axolos-branding/static/axolos-root:174
+#: packages/axolos-branding/static/axolos-root:176
 msgid "hay un grupo «CachyOS» con entradas además de «AxolOS»: no lo toco"
 msgstr "除“AxolOS”外还有带条目的“CachyOS”分组：不做改动"
 
-#: packages/axolos-branding/static/axolos-root:192
+#: packages/axolos-branding/static/axolos-root:194
 msgid "No encuentro limine.conf (¿el equipo arranca con Limine?)."
 msgstr "找不到 limine.conf（这台电脑使用 Limine 启动吗？）。"
 
-#: packages/axolos-branding/static/axolos-root:205
+#: packages/axolos-branding/static/axolos-root:207
 msgid "Aviso: "
 msgstr "警告："
 
-#: packages/axolos-branding/static/axolos-root:211
+#: packages/axolos-branding/static/axolos-root:213
 #, python-brace-format
 msgid "{conf}: ya tiene el aspecto y el nombre de AxolOS"
 msgstr "{conf}：已使用 AxolOS 的外观和名称"
 
-#: packages/axolos-branding/static/axolos-root:214
+#: packages/axolos-branding/static/axolos-root:216
 #, python-brace-format
 msgid "Cambios que haría en {conf} (no escribo nada):"
 msgstr "将对 {conf} 做的修改（不会写入）："
 
-#: packages/axolos-branding/static/axolos-root:222
+#: packages/axolos-branding/static/axolos-root:224
+#: packages/axolos-branding/static/axolos-root:398
 #, python-brace-format
 msgid "Copia de seguridad: {copia}"
 msgstr "备份：{copia}"
 
-#: packages/axolos-branding/static/axolos-root:234
+#: packages/axolos-branding/static/axolos-root:236
 msgid "instantáneas: grupo «AxolOS»"
 msgstr "快照：“AxolOS”分组"
 
-#: packages/axolos-branding/static/axolos-root:235
+#: packages/axolos-branding/static/axolos-root:237
+#: packages/axolos-branding/static/axolos-root:423
 msgid "Listo: se verá en el próximo arranque"
 msgstr "完成：下次启动时生效"
 
-#: packages/axolos-branding/static/axolos-root:240
+#: packages/axolos-branding/static/axolos-root:272
+#: packages/axolos-branding/static/axolos-root:276
+#, python-brace-format
+msgid "el menú espera {s} s (antes: {antes})"
+msgstr "启动菜单等待 {s} 秒（原为：{antes}）"
+
+#: packages/axolos-branding/static/axolos-root:283
+msgid "el menú recuerda el último sistema elegido"
+msgstr "启动菜单会记住上次选择的系统"
+
+#: packages/axolos-branding/static/axolos-root:348
+#, python-brace-format
+msgid "hibernación: «resume={antes}» no es la zona de intercambio ({ruta}); ahora apunta a ella por su UUID"
+msgstr "休眠：“resume={antes}” 不是交换区（{ruta}）；现在按其 UUID 指向它"
+
+#: packages/axolos-branding/static/axolos-root:369
+msgid "Aviso: no sé comprobar la hibernación (la zona de intercambio no está en btrfs)"
+msgstr "警告：无法检查休眠（交换区不在 btrfs 上）"
+
+#: packages/axolos-branding/static/axolos-root:374
+msgid "Aviso: falta el paquete axolos-arranque (initramfs más ligero): sudo pacman -S axolos-arranque"
+msgstr "警告：缺少 axolos-arranque 软件包（更轻的 initramfs）：sudo pacman -S axolos-arranque"
+
+#: packages/axolos-branding/static/axolos-root:381
+#, python-brace-format
+msgid "El arranque ya estaba ajustado: el menú recuerda el último sistema y espera {s} s"
+msgstr "启动已调整好：菜单会记住上次的系统并等待 {s} 秒"
+
+#: packages/axolos-branding/static/axolos-root:385
+msgid "Cambios que haría (no escribo nada):"
+msgstr "将要进行的更改（不写入任何内容）："
+
+#: packages/axolos-branding/static/axolos-root:390
+msgid "y rehacer el initramfs y las entradas del menú"
+msgstr "并重新生成 initramfs 和启动菜单项"
+
+#: packages/axolos-branding/static/axolos-root:409
+msgid "Rehaciendo el initramfs y las entradas del menú (1-2 minutos)…"
+msgstr "正在重新生成 initramfs 和启动菜单项（1-2 分钟）…"
+
+#: packages/axolos-branding/static/axolos-root:412
+#, python-brace-format
+msgid "No se pudo rehacer el initramfs: revisa los mensajes de arriba. Las copias están en {dir}"
+msgstr "无法重新生成 initramfs：请查看上面的消息。备份位于 {dir}"
+
+#: packages/axolos-branding/static/axolos-root:428
 msgid "axolos-root necesita permisos de administrador (usa pkexec)."
 msgstr "axolos-root 需要管理员权限（请使用 pkexec）。"
 

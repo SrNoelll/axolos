@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AxolOS\n"
 "Report-Msgid-Bugs-To: https://github.com/SrNoelll/axolos/issues\n"
-"POT-Creation-Date: 2026-11-18 11:41+0100\n"
+"POT-Creation-Date: 2026-12-28 18:55+0100\n"
 "PO-Revision-Date: 2026-11-08 12:00+0100\n"
 "Last-Translator: Noel Alarcón\n"
 "Language-Team: Japanese\n"
@@ -876,100 +876,147 @@ msgstr "{0} で AUR パッケージ"
 msgid "No hay paru ni yay. Paquetes del AUR pendientes:"
 msgstr "paru も yay もありません。未インストールの AUR パッケージ："
 
-#: packages/axolos-branding/static/axolos-root:39
+#: packages/axolos-branding/static/axolos-root:41
 msgid "Ejecútalo con pkexec o sudo."
 msgstr "pkexec または sudo で実行してください。"
 
-#: packages/axolos-branding/static/axolos-root:60
+#: packages/axolos-branding/static/axolos-root:62
 msgid "Ya estaba todo instalado"
 msgstr "すべてインストール済みでした"
 
-#: packages/axolos-branding/static/axolos-root:62
+#: packages/axolos-branding/static/axolos-root:64
 msgid "Instalando: "
 msgstr "インストール中："
 
-#: packages/axolos-branding/static/axolos-root:66
+#: packages/axolos-branding/static/axolos-root:68
 msgid "Actualizando el sistema y reintentando"
 msgstr "システムを更新して再試行しています"
 
-#: packages/axolos-branding/static/axolos-root:68
+#: packages/axolos-branding/static/axolos-root:70
 msgid "pacman falló"
 msgstr "pacman が失敗しました"
 
-#: packages/axolos-branding/static/axolos-root:79
+#: packages/axolos-branding/static/axolos-root:81
 msgid "Perfiles no válidos: "
 msgstr "無効なプロファイル："
 
-#: packages/axolos-branding/static/axolos-root:88
+#: packages/axolos-branding/static/axolos-root:90
 msgid "Docker: arranque bajo demanda y permiso para tu usuario"
 msgstr "Docker：必要時に起動し、ユーザーに権限を付与"
 
-#: packages/axolos-branding/static/axolos-root:97
+#: packages/axolos-branding/static/axolos-root:99
 #, python-brace-format
 msgid "Gráfica {v}: "
 msgstr "グラフィックス {v}："
 
-#: packages/axolos-branding/static/axolos-root:100
+#: packages/axolos-branding/static/axolos-root:102
 msgid "Docker con acceso a la gráfica (nvidia-container-toolkit)"
 msgstr "Docker からグラフィックスを使えるようにします（nvidia-container-toolkit）"
 
-#: packages/axolos-branding/static/axolos-root:108
+#: packages/axolos-branding/static/axolos-root:110
 msgid "Servicio de IA local"
 msgstr "ローカル AI サービス"
 
-#: packages/axolos-branding/static/axolos-root:150
+#: packages/axolos-branding/static/axolos-root:152
 #, python-brace-format
 msgid "colores: {clave}"
 msgstr "色：{clave}"
 
-#: packages/axolos-branding/static/axolos-root:156
+#: packages/axolos-branding/static/axolos-root:158
 msgid "fondo de AxolOS"
 msgstr "AxolOS の背景"
 
-#: packages/axolos-branding/static/axolos-root:168
+#: packages/axolos-branding/static/axolos-root:170
 msgid "quitado el grupo vacío «CachyOS»"
 msgstr "空の「CachyOS」グループを削除しました"
 
-#: packages/axolos-branding/static/axolos-root:172
+#: packages/axolos-branding/static/axolos-root:174
 msgid "grupo «CachyOS» renombrado a «AxolOS»"
 msgstr "「CachyOS」グループを「AxolOS」に名前変更しました"
 
-#: packages/axolos-branding/static/axolos-root:174
+#: packages/axolos-branding/static/axolos-root:176
 msgid "hay un grupo «CachyOS» con entradas además de «AxolOS»: no lo toco"
 msgstr "「AxolOS」のほかに項目のある「CachyOS」グループがあります。変更しません"
 
-#: packages/axolos-branding/static/axolos-root:192
+#: packages/axolos-branding/static/axolos-root:194
 msgid "No encuentro limine.conf (¿el equipo arranca con Limine?)."
 msgstr "limine.conf が見つかりません（Limine で起動していますか？）。"
 
-#: packages/axolos-branding/static/axolos-root:205
+#: packages/axolos-branding/static/axolos-root:207
 msgid "Aviso: "
 msgstr "注意："
 
-#: packages/axolos-branding/static/axolos-root:211
+#: packages/axolos-branding/static/axolos-root:213
 #, python-brace-format
 msgid "{conf}: ya tiene el aspecto y el nombre de AxolOS"
 msgstr "{conf}：すでに AxolOS の見た目と名前です"
 
-#: packages/axolos-branding/static/axolos-root:214
+#: packages/axolos-branding/static/axolos-root:216
 #, python-brace-format
 msgid "Cambios que haría en {conf} (no escribo nada):"
 msgstr "{conf} に加える変更（書き込みはしません）："
 
-#: packages/axolos-branding/static/axolos-root:222
+#: packages/axolos-branding/static/axolos-root:224
+#: packages/axolos-branding/static/axolos-root:398
 #, python-brace-format
 msgid "Copia de seguridad: {copia}"
 msgstr "バックアップ：{copia}"
 
-#: packages/axolos-branding/static/axolos-root:234
+#: packages/axolos-branding/static/axolos-root:236
 msgid "instantáneas: grupo «AxolOS»"
 msgstr "スナップショット：「AxolOS」グループ"
 
-#: packages/axolos-branding/static/axolos-root:235
+#: packages/axolos-branding/static/axolos-root:237
+#: packages/axolos-branding/static/axolos-root:423
 msgid "Listo: se verá en el próximo arranque"
 msgstr "完了：次回の起動で反映されます"
 
-#: packages/axolos-branding/static/axolos-root:240
+#: packages/axolos-branding/static/axolos-root:272
+#: packages/axolos-branding/static/axolos-root:276
+#, python-brace-format
+msgid "el menú espera {s} s (antes: {antes})"
+msgstr "起動メニューの待ち時間は {s} 秒（以前：{antes}）"
+
+#: packages/axolos-branding/static/axolos-root:283
+msgid "el menú recuerda el último sistema elegido"
+msgstr "起動メニューが最後に選んだシステムを記憶します"
+
+#: packages/axolos-branding/static/axolos-root:348
+#, python-brace-format
+msgid "hibernación: «resume={antes}» no es la zona de intercambio ({ruta}); ahora apunta a ella por su UUID"
+msgstr "休止状態：「resume={antes}」はスワップ領域（{ruta}）ではありません。UUID で指すようにしました"
+
+#: packages/axolos-branding/static/axolos-root:369
+msgid "Aviso: no sé comprobar la hibernación (la zona de intercambio no está en btrfs)"
+msgstr "警告：休止状態を確認できません（スワップ領域が btrfs 上にありません）"
+
+#: packages/axolos-branding/static/axolos-root:374
+msgid "Aviso: falta el paquete axolos-arranque (initramfs más ligero): sudo pacman -S axolos-arranque"
+msgstr "警告：axolos-arranque パッケージ（軽量な initramfs）がありません：sudo pacman -S axolos-arranque"
+
+#: packages/axolos-branding/static/axolos-root:381
+#, python-brace-format
+msgid "El arranque ya estaba ajustado: el menú recuerda el último sistema y espera {s} s"
+msgstr "起動は調整済みです：メニューは最後のシステムを記憶し、{s} 秒待ちます"
+
+#: packages/axolos-branding/static/axolos-root:385
+msgid "Cambios que haría (no escribo nada):"
+msgstr "行う変更（何も書き込みません）："
+
+#: packages/axolos-branding/static/axolos-root:390
+msgid "y rehacer el initramfs y las entradas del menú"
+msgstr "そして initramfs と起動メニューの項目を作り直します"
+
+#: packages/axolos-branding/static/axolos-root:409
+msgid "Rehaciendo el initramfs y las entradas del menú (1-2 minutos)…"
+msgstr "initramfs と起動メニューの項目を作り直しています（1〜2 分）…"
+
+#: packages/axolos-branding/static/axolos-root:412
+#, python-brace-format
+msgid "No se pudo rehacer el initramfs: revisa los mensajes de arriba. Las copias están en {dir}"
+msgstr "initramfs を作り直せませんでした：上のメッセージを確認してください。バックアップは {dir} にあります"
+
+#: packages/axolos-branding/static/axolos-root:428
 msgid "axolos-root necesita permisos de administrador (usa pkexec)."
 msgstr "axolos-root には管理者権限が必要です（pkexec を使ってください）。"
 

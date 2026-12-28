@@ -12,7 +12,8 @@
 #       y no instala cachyos-hello (la bienvenida de AxolOS es axolos-bienvenida)
 #    3. pantalla de arranque AxolOS (Plymouth)
 #    4. inicio de sesión con SDDM (tema AxolOS) en vez de plasma-login-manager
-#    5. menú de arranque (Limine) con un solo grupo, «AxolOS»
+#    5. menú de arranque (Limine) con un solo grupo, «AxolOS», que espera 2 s y recuerda el último
+#       sistema elegido (el instalador ya escribe «remember_last_entry: yes»)
 #    6. aspecto de Limine (fondo y colores) de AxolOS
 #    7. marca del instalador: «Instalador de AxolOS», logos, colores y presentación
 #    8. página «Escritorio» con solo AxolOS · KDE Plasma
@@ -91,6 +92,14 @@ if [[ -f $bl ]] && grep -q '"/+CachyOS\\n"' "$bl"; then
   log "menú de arranque: AxolOS"
 elif [[ -f $bl ]] && ! grep -q '"/+AxolOS\\n"' "$bl"; then
   log "AVISO: el instalador ya no escribe «/+CachyOS» en limine.conf; revisa el paso 5"
+fi
+#    El menú espera 2 s en vez de 5: como recuerda el último sistema, solo hace falta tocarlo para
+#    cambiar de sistema (cualquier tecla detiene la cuenta atrás). Igual que «axolos-root arranque».
+if [[ -f $bl ]] && grep -q '"timeout: 5\\n"' "$bl"; then
+  sed -i 's|"timeout: 5\\n"|"timeout: 2\\n"|' "$bl"
+  log "menú de arranque: espera 2 s"
+elif [[ -f $bl ]] && ! grep -q '"timeout: 2\\n"' "$bl"; then
+  log "AVISO: el instalador ya no escribe «timeout: 5» en limine.conf; revisa el paso 5"
 fi
 
 # 6. Aspecto de Limine: fondo y colores de AxolOS (el instalador escribe a mano el tema de CachyOS).

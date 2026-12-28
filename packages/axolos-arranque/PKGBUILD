@@ -1,0 +1,17 @@
+# Maintainer: Noel Alarcón
+pkgname=axolos-arranque
+pkgver=$(<"${startdir}/../../VERSION")
+pkgrel=1
+pkgdesc="Faster boot: a lighter initramfs (no blacklisted GPU drivers or their firmware) that mounts /boot without waiting for the GPU driver"
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('mkinitcpio')
+backup=('etc/mkinitcpio.conf.d/axolos-arranque.conf')
+
+# Paquete aparte a propósito: instalar o cambiar un archivo de usr/lib/initcpio/ hace que pacman
+# rehaga el initramfs de todos los kernels (~1 min). Aquí solo pasa cuando cambia el arranque, no en
+# cada actualización de otro paquete de AxolOS. La primera instalación ya lo rehace sola.
+package() {
+  install -Dm644 "$startdir/axolos-kms"           "$pkgdir/usr/lib/initcpio/install/axolos-kms"
+  install -Dm644 "$startdir/axolos-arranque.conf" "$pkgdir/etc/mkinitcpio.conf.d/axolos-arranque.conf"
+}

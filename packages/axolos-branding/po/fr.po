@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AxolOS\n"
 "Report-Msgid-Bugs-To: https://github.com/SrNoelll/axolos/issues\n"
-"POT-Creation-Date: 2026-11-18 11:41+0100\n"
+"POT-Creation-Date: 2026-12-28 18:55+0100\n"
 "PO-Revision-Date: 2026-11-08 12:00+0100\n"
 "Last-Translator: Noel Alarcón\n"
 "Language-Team: French\n"
@@ -876,100 +876,147 @@ msgstr "Paquets AUR avec {0}"
 msgid "No hay paru ni yay. Paquetes del AUR pendientes:"
 msgstr "Ni paru ni yay ne sont installés. Paquets AUR restants :"
 
-#: packages/axolos-branding/static/axolos-root:39
+#: packages/axolos-branding/static/axolos-root:41
 msgid "Ejecútalo con pkexec o sudo."
 msgstr "Lancez-le avec pkexec ou sudo."
 
-#: packages/axolos-branding/static/axolos-root:60
+#: packages/axolos-branding/static/axolos-root:62
 msgid "Ya estaba todo instalado"
 msgstr "Tout était déjà installé"
 
-#: packages/axolos-branding/static/axolos-root:62
+#: packages/axolos-branding/static/axolos-root:64
 msgid "Instalando: "
 msgstr "Installation : "
 
-#: packages/axolos-branding/static/axolos-root:66
+#: packages/axolos-branding/static/axolos-root:68
 msgid "Actualizando el sistema y reintentando"
 msgstr "Mise à jour du système et nouvel essai"
 
-#: packages/axolos-branding/static/axolos-root:68
+#: packages/axolos-branding/static/axolos-root:70
 msgid "pacman falló"
 msgstr "pacman a échoué"
 
-#: packages/axolos-branding/static/axolos-root:79
+#: packages/axolos-branding/static/axolos-root:81
 msgid "Perfiles no válidos: "
 msgstr "Profils non valides : "
 
-#: packages/axolos-branding/static/axolos-root:88
+#: packages/axolos-branding/static/axolos-root:90
 msgid "Docker: arranque bajo demanda y permiso para tu usuario"
 msgstr "Docker : démarrage à la demande et autorisation pour votre utilisateur"
 
-#: packages/axolos-branding/static/axolos-root:97
+#: packages/axolos-branding/static/axolos-root:99
 #, python-brace-format
 msgid "Gráfica {v}: "
 msgstr "Carte graphique {v} : "
 
-#: packages/axolos-branding/static/axolos-root:100
+#: packages/axolos-branding/static/axolos-root:102
 msgid "Docker con acceso a la gráfica (nvidia-container-toolkit)"
 msgstr "Docker avec accès à la carte graphique (nvidia-container-toolkit)"
 
-#: packages/axolos-branding/static/axolos-root:108
+#: packages/axolos-branding/static/axolos-root:110
 msgid "Servicio de IA local"
 msgstr "Service d'IA locale"
 
-#: packages/axolos-branding/static/axolos-root:150
+#: packages/axolos-branding/static/axolos-root:152
 #, python-brace-format
 msgid "colores: {clave}"
 msgstr "couleurs : {clave}"
 
-#: packages/axolos-branding/static/axolos-root:156
+#: packages/axolos-branding/static/axolos-root:158
 msgid "fondo de AxolOS"
 msgstr "fond d'AxolOS"
 
-#: packages/axolos-branding/static/axolos-root:168
+#: packages/axolos-branding/static/axolos-root:170
 msgid "quitado el grupo vacío «CachyOS»"
 msgstr "groupe vide « CachyOS » supprimé"
 
-#: packages/axolos-branding/static/axolos-root:172
+#: packages/axolos-branding/static/axolos-root:174
 msgid "grupo «CachyOS» renombrado a «AxolOS»"
 msgstr "groupe « CachyOS » renommé en « AxolOS »"
 
-#: packages/axolos-branding/static/axolos-root:174
+#: packages/axolos-branding/static/axolos-root:176
 msgid "hay un grupo «CachyOS» con entradas además de «AxolOS»: no lo toco"
 msgstr "il y a un groupe « CachyOS » avec des entrées en plus d'« AxolOS » : je n'y touche pas"
 
-#: packages/axolos-branding/static/axolos-root:192
+#: packages/axolos-branding/static/axolos-root:194
 msgid "No encuentro limine.conf (¿el equipo arranca con Limine?)."
 msgstr "limine.conf introuvable (l'ordinateur démarre-t-il avec Limine ?)."
 
-#: packages/axolos-branding/static/axolos-root:205
+#: packages/axolos-branding/static/axolos-root:207
 msgid "Aviso: "
 msgstr "Attention : "
 
-#: packages/axolos-branding/static/axolos-root:211
+#: packages/axolos-branding/static/axolos-root:213
 #, python-brace-format
 msgid "{conf}: ya tiene el aspecto y el nombre de AxolOS"
 msgstr "{conf} : a déjà l'aspect et le nom d'AxolOS"
 
-#: packages/axolos-branding/static/axolos-root:214
+#: packages/axolos-branding/static/axolos-root:216
 #, python-brace-format
 msgid "Cambios que haría en {conf} (no escribo nada):"
 msgstr "Modifications que je ferais dans {conf} (rien n'est écrit) :"
 
-#: packages/axolos-branding/static/axolos-root:222
+#: packages/axolos-branding/static/axolos-root:224
+#: packages/axolos-branding/static/axolos-root:398
 #, python-brace-format
 msgid "Copia de seguridad: {copia}"
 msgstr "Sauvegarde : {copia}"
 
-#: packages/axolos-branding/static/axolos-root:234
+#: packages/axolos-branding/static/axolos-root:236
 msgid "instantáneas: grupo «AxolOS»"
 msgstr "instantanés : groupe « AxolOS »"
 
-#: packages/axolos-branding/static/axolos-root:235
+#: packages/axolos-branding/static/axolos-root:237
+#: packages/axolos-branding/static/axolos-root:423
 msgid "Listo: se verá en el próximo arranque"
 msgstr "Terminé : visible au prochain démarrage"
 
-#: packages/axolos-branding/static/axolos-root:240
+#: packages/axolos-branding/static/axolos-root:272
+#: packages/axolos-branding/static/axolos-root:276
+#, python-brace-format
+msgid "el menú espera {s} s (antes: {antes})"
+msgstr "le menu de démarrage attend {s} s (avant : {antes})"
+
+#: packages/axolos-branding/static/axolos-root:283
+msgid "el menú recuerda el último sistema elegido"
+msgstr "le menu de démarrage retient le dernier système choisi"
+
+#: packages/axolos-branding/static/axolos-root:348
+#, python-brace-format
+msgid "hibernación: «resume={antes}» no es la zona de intercambio ({ruta}); ahora apunta a ella por su UUID"
+msgstr "hibernation : « resume={antes} » n’est pas la zone d’échange ({ruta}) ; elle y pointe désormais par son UUID"
+
+#: packages/axolos-branding/static/axolos-root:369
+msgid "Aviso: no sé comprobar la hibernación (la zona de intercambio no está en btrfs)"
+msgstr "Attention : impossible de vérifier l’hibernation (la zone d’échange n’est pas sur btrfs)"
+
+#: packages/axolos-branding/static/axolos-root:374
+msgid "Aviso: falta el paquete axolos-arranque (initramfs más ligero): sudo pacman -S axolos-arranque"
+msgstr "Attention : le paquet axolos-arranque (initramfs plus léger) manque : sudo pacman -S axolos-arranque"
+
+#: packages/axolos-branding/static/axolos-root:381
+#, python-brace-format
+msgid "El arranque ya estaba ajustado: el menú recuerda el último sistema y espera {s} s"
+msgstr "Le démarrage était déjà réglé : le menu retient le dernier système et attend {s} s"
+
+#: packages/axolos-branding/static/axolos-root:385
+msgid "Cambios que haría (no escribo nada):"
+msgstr "Modifications que je ferais (rien n’est écrit) :"
+
+#: packages/axolos-branding/static/axolos-root:390
+msgid "y rehacer el initramfs y las entradas del menú"
+msgstr "et refaire l’initramfs et les entrées du menu"
+
+#: packages/axolos-branding/static/axolos-root:409
+msgid "Rehaciendo el initramfs y las entradas del menú (1-2 minutos)…"
+msgstr "Reconstruction de l’initramfs et des entrées du menu (1 à 2 minutes)…"
+
+#: packages/axolos-branding/static/axolos-root:412
+#, python-brace-format
+msgid "No se pudo rehacer el initramfs: revisa los mensajes de arriba. Las copias están en {dir}"
+msgstr "Impossible de refaire l’initramfs : vérifiez les messages ci-dessus. Les copies sont dans {dir}"
+
+#: packages/axolos-branding/static/axolos-root:428
 msgid "axolos-root necesita permisos de administrador (usa pkexec)."
 msgstr "axolos-root a besoin des droits d'administrateur (utilisez pkexec)."
 

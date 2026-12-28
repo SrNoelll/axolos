@@ -2,6 +2,20 @@
 
 AxolOS packages are published continuously; each entry groups a visible change.
 
+## 2026-12-28 — Faster boot
+
+- The boot menu remembers the last system you chose (AxolOS or Windows) and waits 2 seconds instead of
+  5, so a dual-boot laptop starts the system it used last without anyone at the keyboard. Existing
+  installs: `sudo /usr/lib/axolos/axolos-root arranque` (`--prueba` shows the changes first); new
+  installs get it from the installer.
+- New `axolos-arranque` package: the initramfs no longer carries GPU drivers that are blacklisted (with
+  the NVIDIA driver, nouveau never loads, but its ~120 MB of firmware went into every initramfs and the
+  boot menu read and verified it on every boot). On a laptop with NVIDIA it shrinks from 148 MB to 35 MB.
+- The boot partition (FAT) and exFAT/NTFS data disks mount without waiting for the NVIDIA driver to
+  load: the login screen appears almost a second earlier.
+- `axolos-root arranque` also points hibernation at the real swap file by UUID: with two NVMe disks,
+  `/dev/nvme0n1p3` can be a different disk on each boot (it was pointing at the Windows partition).
+
 ## 2026-11-18 — Login fix
 
 - `axolos-glass` 1.6.4-4 could crash KWin (and the login screen) on processors without AVX-512: the

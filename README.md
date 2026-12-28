@@ -99,6 +99,7 @@ All packages are `any` except `axolos-glass` (`x86_64`) and work on every CachyO
 |---|---|
 | `axolos-desktop` | All of AxolOS at once |
 | `axolos-glass` | Real liquid glass in KWin: refraction, chromatic edges and rim light |
+| `axolos-arranque` | Faster boot: a lighter initramfs (without the firmware of blacklisted GPU drivers) |
 | `axolos-themes` | Global themes (dark and light), Plasma theme, Kvantum, window decorations, colors, wallpapers, icons, login and boot |
 | `axolos-menu` | Bento, the AxolOS app launcher |
 | `axolos-kde-settings` | Plasma defaults for new users and `axolos-aspecto` |

@@ -10,6 +10,8 @@ cómo se trabaja en él. (El [README](../README.es.md) es la presentación para 
 AxolOS/
 ├── packages/            # un PKGBUILD por paquete (+ sus archivos)
 │   ├── axolos-glass/        efecto Glass de KWin, ajustes de cristal y salvaguarda de versión
+│   ├── axolos-arranque/     initramfs ligero: gancho axolos-kms (kms sin controladores vetados) y
+│   │                        sistemas de archivos de /boot y discos de datos ya cargados
 │   ├── axolos-themes/       temas globales, Plasma, Kvantum, decoraciones, colores, fondos,
 │   │                        iconos, inicio de sesión (SDDM), arranque (Plymouth, Limine)
 │   ├── axolos-menu/         Bento (QML) y sus traducciones
@@ -105,7 +107,7 @@ sudo pacman -S --needed archiso git
 
 La ISO arranca el instalador de CachyOS más reciente con la capa de AxolOS (`iso/instalador/aplicar-axolos.sh`):
 repositorio `[axolos]`, `axolos-desktop` en vez de `cachyos-kde-settings`, SDDM y Plymouth de AxolOS,
-Limine con un grupo «AxolOS», marca del instalador y página «Escritorio». Con red instala todo al día
+Limine con un grupo «AxolOS» que espera 2 s y recuerda el último sistema, marca del instalador y página «Escritorio». Con red instala todo al día
 (repos de CachyOS optimizados por CPU y controladores con chwd); sin red, «Instalar sin conexión»
 copia el sistema de la ISO (`iso/instalador/offline/`). Probar: `tools/probar-vm.sh nueva` y
 `tools/probar-vm.sh nueva sinred`.

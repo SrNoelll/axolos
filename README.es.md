@@ -100,6 +100,7 @@ Todos los paquetes son `any` salvo `axolos-glass` (`x86_64`) y sirven en cualqui
 |---|---|
 | `axolos-desktop` | Todo AxolOS de una vez |
 | `axolos-glass` | Cristal líquido real en KWin: refracción, bordes irisados y filo de luz |
+| `axolos-arranque` | Arranque más rápido: initramfs más ligero (sin el firmware de controladores de gráfica vetados) |
 | `axolos-themes` | Temas globales (oscuro y claro), tema de Plasma, Kvantum, decoraciones, colores, fondos, iconos, inicio de sesión y arranque |
 | `axolos-menu` | Bento, el menú de aplicaciones de AxolOS |
 | `axolos-kde-settings` | Ajustes de Plasma para usuarios nuevos y `axolos-aspecto` |

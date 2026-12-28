@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# AxolOS · gancho «axolos-kms» de mkinitcpio (/usr/lib/initcpio/install/axolos-kms, paquete axolos-arranque)
+#
+# Igual que el gancho «kms», pero sin los controladores de gráfica vetados en modprobe.d.
+# Con el controlador propio de NVIDIA, nouveau está vetado (lo veta nvidia-utils) y nunca se carga,
+# pero «kms» lo metía en el initramfs con ~120 MB de firmware: el menú de arranque tenía que leer y
+# comprobar todo eso en cada arranque. Lo pone en lugar de «kms» /etc/mkinitcpio.conf.d/axolos-arranque.conf.
+
+build() {
+    local major minor mod
+    local -a filtro=()
+
+    # Módulos vetados («blacklist X») en la configuración de modprobe de este sistema
+    while read -r mod; do
+        filtro+=(-f "/${mod//_/[-_]}\.ko")
+    done < <(modprobe -c 2>/dev/null | awk '$1 == "blacklist" { print $2 }' | LC_ALL=C.UTF-8 sort -u)
+
+    # AGP and DRM modules for GPUs (como «kms»)
+    add_checked_modules "${filtro[@]}" '/drivers/char/agp/'
+    add_checked_modules "${filtro[@]}" '/drivers/gpu/drm/'
+
+    # modules that implement the privacy screen interface (como «kms»)
+    IFS=.- read -r major minor _ <<<"$KERNELVERSION"
+    if (( major > 5 || (major == 5 && minor >= 17) )); then
+        add_checked_modules_from_symbol 'drm_privacy_screen_register' '=drivers/platform'
+    fi
+    return 0
+}
+
+help() {
+    cat <<HELPEOF
+Like the kms hook, but leaves out the GPU drivers blacklisted in modprobe.d
+(for example nouveau when the NVIDIA driver is installed) and their firmware.
+HELPEOF
+}
+
+# vim: set ft=sh ts=4 sw=4 et:

@@ -6,6 +6,8 @@ Solo hace cosas fijas y comprobadas; nunca ejecuta lo que le pasen tal cual:
   axolos-root ia-gpu             soporte de gráfica para la IA local (CUDA / ROCm / Vulkan)
   axolos-root ia-servicio        activa el servicio de IA local
   axolos-root limine [--prueba]  menú de arranque con el aspecto y el nombre de AxolOS
+  axolos-root arranque [--prueba] arranque rápido: el menú recuerda el último sistema y espera
+                                 poco; la hibernación apunta a la zona de intercambio real
 """
 import json
 import os
@@ -235,6 +237,192 @@ def limine(prueba=False):
     say(_("Listo: se verá en el próximo arranque"))
 
 
+# ---- arranque rápido ------------------------------------------------------------------------------
+# Con dos sistemas, el menú recuerda el último elegido y espera poco: no hay que estar delante en cada
+# arranque. Además, la hibernación de algunos equipos apunta a un disco por su nombre (/dev/nvme0n1p3)
+# y, con dos discos NVMe, esos nombres cambian de un arranque a otro: se fija por UUID en la zona de
+# intercambio que se usa de verdad. El initramfs ligero lo pone el paquete axolos-arranque.
+ESPERA_MENU = 2                      # segundos; cualquier tecla detiene la cuenta atrás
+CMDLINE_LIMINE = (Path("/etc/default/limine"), Path("/etc/limine-entry-tool.conf"))
+INITRAMFS_AXOLOS = Path("/etc/mkinitcpio.conf.d/axolos-arranque.conf")
+
+
+def ajustar_menu(texto):
+    """limine.conf que recuerda el último sistema elegido y espera ESPERA_MENU s como mucho.
+    Solo toca las opciones globales (antes de la primera entrada). Devuelve (texto, cambios)."""
+    import re
+    lineas = texto.splitlines(keepends=True)
+    fin = next((i for i, ln in enumerate(lineas) if ln.startswith("/")), len(lineas))
+    cab, cambios = lineas[:fin], []
+
+    def donde(clave):     # las opciones de Limine no distinguen mayúsculas
+        return [i for i, ln in enumerate(cab) if not ln[:1].isspace() and ":" in ln
+                and ln.split(":", 1)[0].strip().lower() == clave]
+
+    def valor(i):
+        return cab[i].split(":", 1)[1].strip()
+
+    espera = donde("timeout")
+    for i in espera:
+        v = valor(i)
+        n = re.match(r"\d+(\.\d+)?", v)
+        # «no» = esperar siempre; un valor sin cifras Limine lo lee como 0 (arranca sin menú)
+        if v == "no" or (n and float(n.group()) > ESPERA_MENU):
+            cab[i] = f"timeout: {ESPERA_MENU}\n"
+            cambios.append(_("el menú espera {s} s (antes: {antes})").format(s=ESPERA_MENU, antes=v))
+    if not espera:                   # sin «timeout», Limine espera 5 s
+        cab.insert(0, f"timeout: {ESPERA_MENU}\n")
+        espera = [0]
+        cambios.append(_("el menú espera {s} s (antes: {antes})").format(s=ESPERA_MENU, antes="5"))
+    recordar = donde("remember_last_entry")
+    if not recordar or any(valor(i).lower() != "yes" for i in recordar):
+        for i in recordar:
+            cab[i] = "remember_last_entry: yes\n"
+        if not recordar:
+            cab.insert(espera[-1] + 1, "remember_last_entry: yes\n")
+        cambios.append(_("el menú recuerda el último sistema elegido"))
+    return "".join(cab + lineas[fin:]), cambios
+
+
+def salida_de(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def zona_hibernacion():
+    """Zona de intercambio en disco (no zram) en la que hiberna el sistema: (UUID, desplazamiento,
+    ruta); el desplazamiento es None en una partición. None si no hay o no sé calcularlo."""
+    zonas = []
+    for fila in Path("/proc/swaps").read_text().splitlines()[1:]:
+        c = fila.split()
+        if len(c) >= 5 and not c[0].startswith("/dev/zram"):
+            zonas.append((int(c[4]), c[0].replace("\\040", " "), c[1]))
+    if not zonas:
+        return None
+    ruta, tipo = max(zonas)[1:]
+    if tipo == "partition":
+        uuid = salida_de(["blkid", "-s", "UUID", "-o", "value", ruta])
+        return (uuid, None, ruta) if uuid else None
+    if salida_de(["findmnt", "-n", "-o", "FSTYPE", "-T", ruta]) != "btrfs":
+        return None                  # el desplazamiento solo lo sé calcular en btrfs (el de AxolOS)
+    uuid = salida_de(["findmnt", "-n", "-o", "UUID", "-T", ruta])
+    desp = salida_de(["btrfs", "inspect-internal", "map-swapfile", "-r", ruta])
+    return (uuid, desp, ruta) if uuid and desp.isdigit() else None
+
+
+def uuid_de(destino):
+    """UUID del sistema de archivos al que apunta «resume=» (ruta, UUID=…, PARTUUID=…, LABEL=…)."""
+    if destino.startswith("UUID="):
+        return destino[5:]
+    if "=" in destino:
+        destino = salida_de(["findfs", destino])
+    return salida_de(["blkid", "-s", "UUID", "-o", "value", destino]) if destino else ""
+
+
+def arreglar_hibernacion(texto, zona):
+    """Opciones del kernel (/etc/default/limine) con «resume=» en la zona de intercambio real, por
+    UUID, y su «resume_offset=». Sin «resume=» no toca nada. Devuelve (texto, cambios)."""
+    import re
+    uuid, desp, ruta = zona
+    lineas = texto.splitlines(keepends=True)
+    vivas = [i for i, ln in enumerate(lineas) if not ln.lstrip().startswith("#")]
+    p_res = re.compile(r"(?<![\w-])resume=([^\s\"']+)")
+    p_desp = re.compile(r"(?<![\w-])resume_offset=(\d+)")
+    destinos = [m.group(1) for i in vivas for m in p_res.finditer(lineas[i])]
+    desps = [m.group(1) for i in vivas for m in p_desp.finditer(lineas[i])]
+    if not destinos:
+        return texto, []
+    bien = (all(uuid_de(d) == uuid for d in destinos)
+            and (desps == [] if desp is None else bool(desps) and all(x == desp for x in desps)))
+    if bien:
+        return texto, []
+    for i in vivas:
+        ln = p_res.sub(f"resume=UUID={uuid}", lineas[i])
+        if desp is None:             # en una partición no hay desplazamiento
+            ln = re.sub(r"[ \t]*(?<![\w-])resume_offset=\d+", "", ln)
+        lineas[i] = p_desp.sub(f"resume_offset={desp}", ln)
+    if desp is not None and not desps:   # faltaba: va justo detrás del último «resume=»
+        i = max(i for i in vivas if p_res.search(lineas[i]))
+        m = list(p_res.finditer(lineas[i]))[-1]
+        lineas[i] = lineas[i][:m.end()] + f" resume_offset={desp}" + lineas[i][m.end():]
+    cambios = [_("hibernación: «resume={antes}» no es la zona de intercambio ({ruta}); ahora apunta "
+                 "a ella por su UUID").format(antes=" ".join(dict.fromkeys(destinos)), ruta=ruta)]
+    return "".join(lineas), cambios
+
+
+def arranque(prueba=False):
+    import difflib
+    import shutil
+    import time
+    esp = esp_limine()
+    conf = esp / "limine.conf"
+    plan = []                        # (archivo, antes, después, cambios)
+    viejo = conf.read_text()
+    plan.append((conf, viejo, *ajustar_menu(viejo)))
+    zona = zona_hibernacion()
+    for f in CMDLINE_LIMINE:
+        if f.is_file():
+            t = f.read_text()
+            if zona:
+                plan.append((f, t, *arreglar_hibernacion(t, zona)))
+            elif "resume=" in t:
+                say(_("Aviso: no sé comprobar la hibernación (la zona de intercambio no está en btrfs)"))
+    plan = [p for p in plan if p[1] != p[2]]
+    cmdline = any(p[0] != conf for p in plan)
+    # initramfs ligero: hace falta rehacerlo si el más reciente es anterior a axolos-arranque
+    if not INITRAMFS_AXOLOS.is_file():
+        say(_("Aviso: falta el paquete axolos-arranque (initramfs más ligero): sudo pacman -S axolos-arranque"))
+        viejo_initramfs = False
+    else:
+        hechos = [p.stat().st_mtime for p in esp.rglob("initramfs*") if p.is_file()]
+        viejo_initramfs = bool(hechos) and max(hechos) < INITRAMFS_AXOLOS.stat().st_mtime
+    rehacer = cmdline or viejo_initramfs
+    if not plan and not rehacer:
+        say(_("El arranque ya estaba ajustado: el menú recuerda el último sistema y espera {s} s")
+            .format(s=ESPERA_MENU))
+        return
+    if prueba:
+        say(_("Cambios que haría (no escribo nada):"))
+        for f, antes, despues, cambios in plan:
+            sys.stdout.writelines(difflib.unified_diff(antes.splitlines(True), despues.splitlines(True),
+                                                       f"{f} (antes)", f"{f} (después)"))
+        if rehacer:
+            say(_("y rehacer el initramfs y las entradas del menú"))
+        return
+    sello = time.strftime("%Y%m%d-%H%M%S")
+    copias = Path("/var/lib/axolos")
+    copias.mkdir(parents=True, exist_ok=True)
+    for f, antes, despues, cambios in plan:
+        copia = copias / f"{f.name}.{sello}"
+        shutil.copy2(f, copia)
+        say(_("Copia de seguridad: {copia}").format(copia=copia))
+        tmp = f.with_name(f.name + ".axolos-tmp")
+        tmp.write_text(despues)
+        try:
+            shutil.copymode(f, tmp)
+        except OSError:              # FAT (partición de arranque): no tiene permisos por archivo
+            pass
+        os.replace(tmp, f)
+        for c in cambios:
+            say(c)
+    if rehacer:
+        say(_("Rehaciendo el initramfs y las entradas del menú (1-2 minutos)…"))
+        orden = ["limine-mkinitcpio"] if shutil.which("limine-mkinitcpio") else ["mkinitcpio", "-P"]
+        if subprocess.run(orden).returncode:
+            sys.exit(_("No se pudo rehacer el initramfs: revisa los mensajes de arriba. "
+                       "Las copias están en {dir}").format(dir=copias))
+        # por si la herramienta de Limine reescribiera la cabecera del menú
+        t = conf.read_text()
+        nuevo, cambios = ajustar_menu(t)
+        if nuevo != t:
+            conf.write_text(nuevo)
+    inscrita = any(f.is_file() and any(ln.replace('"', "").strip() == "ENABLE_ENROLL_LIMINE_CONFIG=yes"
+                                       for ln in f.read_text().splitlines()) for f in CMDLINE_LIMINE)
+    if inscrita and shutil.which("limine-enroll-config"):
+        subprocess.run(["limine-enroll-config"], check=False)   # limine.conf firmado en Limine
+    say(_("Listo: se verá en el próximo arranque"))
+
+
 def main():
     if os.geteuid() != 0:
         sys.exit(_("axolos-root necesita permisos de administrador (usa pkexec)."))
@@ -247,6 +435,8 @@ def main():
         ia_servicio()
     elif a in (["limine"], ["limine", "--prueba"]):
         limine(prueba="--prueba" in a)
+    elif a in (["arranque"], ["arranque", "--prueba"]):
+        arranque(prueba="--prueba" in a)
     else:
         sys.exit(__doc__)
 
